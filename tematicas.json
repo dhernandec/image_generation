@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dolor_whatsapp",
+    "nombre": "Dolor de WhatsApp",
+    "descripcion": "El caos de gestionar clientes por chat",
+    "prompt": "Una escena que representa el caos de un contador chileno gestionando clientes por WhatsApp. Múltiples notificaciones acumulándose, documentos desordenados, mensajes sin respuesta, estrés digital. Texto destacado: '¿Todavía gestionas todo por WhatsApp?'"
+  },
+  {
+    "id": "orden_control",
+    "nombre": "Orden y Control",
+    "descripcion": "La promesa: todo organizado",
+    "prompt": "Escena limpia y ordenada de gestión contable. Dashboard digital con documentos clasificados, flujos claros, check marks. Texto: 'Todo en un solo lugar'. Calma y eficiencia profesional."
+  },
+  {
+    "id": "identidad_chilena",
+    "nombre": "Identidad Chilena",
+    "descripcion": "Gestim es chileno, para contadores chilenos",
+    "prompt": "Imagen que celebra la identidad chilena en contexto contable profesional. Referencias sutiles a Chile: cordillera, colores patrios. Texto: 'Hecho en Chile, para contadores chilenos'. Orgullo local con modernidad."
+  },
+  {
+    "id": "funcionalidades",
+    "nombre": "Funcionalidades",
+    "descripcion": "Features de la plataforma",
+    "prompt": "Mockup elegante de dashboard contable: lista de clientes, documentos recientes, alertas de vencimiento, métricas clave. Texto: 'Tu escritorio contable digital'. Interfaz moderna y limpia."
+  },
+  {
+    "id": "operacion_renta",
+    "nombre": "Operación Renta",
+    "descripcion": "Caos con archivos",
+    "prompt": "Dualidad entre el caos entre trabajar con muchas boletas, hojas, planillas y mails. A diferencia de tener todo organizado por clientes en un ambiente ordenado y limpio visualmente. Texto en español: \"Pasa del caos al orden\""
+  },
+  {
+    "id": "clientes_que_no_entregan_documentos",
+    "nombre": "Clientes que no entregan documentos",
+    "descripcion": "Esperando la factura prometida hace semanas",
+    "prompt": "Escena visual de un contador chileno profesional esperando con frustración. Un escritorio con un computador mostrando carpetas vacías etiquetadas por cliente. Un reloj grande marcando que el tiempo avanza. Globos de chat vacíos flotando representando mensajes sin respuesta. Calendario con fechas marcadas en rojo como vencidas. Texto destacado en español: '¿Y los documentos? Los necesito para ayer'. Atmósfera de espera profesional, frustración contenida pero con humor."
+  },
+  {
+    "id": "fin_de_mes_contable",
+    "nombre": "Fin de mes contable",
+    "descripcion": "El estrés del cierre mensual, todo llega a última hora",
+    "prompt": "Escena dramática de un escritorio contable el último día del mes. Múltiples ventanas abiertas en la pantalla, pilas de documentos llegando a último minuto representadas como avalancha, reloj marcando las 23:59, tazas de café vacías acumuladas. Un calendario con el día 30 o 31 resaltado con fuego o urgencia. Notificaciones explotando. Texto en español: 'Último día del mes: cuando todos se acuerdan del contador'. Sensación de caos controlado, presión extrema pero profesional."
+  },
+  {
+    "id": "multicanal_caotico",
+    "nombre": "Multicanal caótico",
+    "descripcion": "Documentos dispersos por mail, WhatsApp, Drive, pendrive",
+    "prompt": "Escena visual mostrando documentos contables fragmentados entre múltiples plataformas: un ícono de WhatsApp con PDFs, una bandeja de correo desbordada, una carpeta de Google Drive desordenada, un pendrive perdido, papeles físicos en un escritorio. Flechas caóticas conectando todo sin orden. Un contador en el centro tratando de encontrar un documento específico entre el caos. Texto en español: 'Un documento en el mail, otro en WhatsApp, otro en el Drive... ¿y la boleta?'. Frustración de búsqueda, dispersión total."
+  },
+  {
+    "id": "cliente_que_llama_a_cualquier_hora",
+    "nombre": "Cliente que llama a cualquier hora",
+    "descripcion": "Límites difusos entre trabajo y vida personal",
+    "prompt": "Escena de un contador chileno en un momento personal — cenando con familia, en el sofá un domingo, o a punto de dormir — siendo interrumpido por el celular sonando con llamadas y mensajes de clientes. Pantalla del celular mostrando mensajes como 'Oye, una consultita rápida' a las 22:30 hrs. Burbuja de notificación con número alto. Expresión de resignación amable. Texto en español: '¿Una consultita rápida? Son las 11 de la noche'. Humor profesional, situación reconocible, límites difusos entre lo laboral y personal."
+  },
+  {
+    "id": "primera_impresion_profesional",
+    "nombre": "Primera impresión profesional",
+    "descripcion": "Cómo te ve tu cliente cuando usas herramientas pro vs WhatsApp",
+    "prompt": "Contraste visual entre dos contadores presentándose ante un cliente nuevo. Un lado muestra a alguien enviando un mensaje de WhatsApp, compartiendo documentos con errores. El otro lado muestra una interfaz profesional: portal de cliente limpio, documentos compartidos con estética corporativa, notificaciones elegantes. El cliente potencial mirando ambas opciones con preferencia clara hacia lo profesional. Texto en español: '¿Cómo te ven tus clientes?'. Impacto de la imagen profesional, confianza, diferenciación competitiva."
+  },
+  {
+    "id": "el_peso_del_desorden",
+    "nombre": "El peso del desorden",
+    "descripcion": "La carga emocional de no tener orden",
+    "prompt": "Escena atmosférica de estrés profesional. Manos apretando la sien, hombros tensos, sombras dramáticas en tonos azules. Papeles volando en cámara lenta desenfocados en el fondo. Expresión de agotamiento. Iluminación lateral cinematográfica. Sensación de carga emocional y necesidad de cambio."
+  },
+  {
+    "id": "empieza_hoy",
+    "nombre": "Empieza hoy",
+    "descripcion": "Urgencia positiva, actuar ahora",
+    "prompt": "Imagen con energía de acción inmediata. Una flecha grande apuntando hacia adelante, un botón visual que dice 'Empieza hoy', líneas de velocidad. Reloj mostrando \"ahora\". Contraste entre esperar y actuar. Texto en español: 'El mejor momento es hoy'. Dinamismo, motivación, primer paso."
+  },
+  {
+    "id": "prueba_gratis_14_dias",
+    "nombre": "Prueba gratis 14 días",
+    "descripcion": "Invitación directa al periodo de prueba",
+    "prompt": "Imagen promocional de alto impacto para redes sociales. Elemento central protagonista: el texto \"14 días gratis\" completo en tipografía bold tridimensional, donde \"14\" es mucho más grande y \"días gratis\" está integrado justo debajo en tamaño menor pero visible y claro. No separar el número del contexto. Debajo, texto en español: 'Prueba el Plan Esencial'. Tres íconos con etiquetas alineados horizontalmente representando los beneficios: un portal web representando marca personalizada con texto 'Portal con tu marca', un cerebro con rayos representando inteligencia artificial con texto 'Asistente IA', y un grupo de personas con texto 'Hasta 10 clientes'. En la parte inferior un botón call-to-action visual que dice 'Comenzar prueba gratis'. Fondo con formas fluidas y gradientes en tonos azules. Sin logos, sin marcas."
+  },
+  {
+    "id": "como_funciona_flujo_completo",
+    "nombre": "Cómo funciona — Flujo completo",
+    "descripcion": "De cero a productivo en 4 pasos simples",
+    "prompt": "Infografía vertical para redes sociales mostrando un flujo de 4 pasos conectados por una línea o flechas descendentes. Cada paso tiene un ícono circular grande, un número (1, 2, 3, 4) y texto corto en español. Paso 1: ícono de formulario con persona, texto 'Agrega a tu cliente' con subtítulo 'Nombre, email y RUT'. Paso 2: ícono de email con destello mágico, texto 'Recibe acceso con un clic' con subtítulo 'Sin contraseñas'. Paso 3: ícono de documentos subiendo, texto 'Sube sus documentos' con subtítulo 'Arrastra y listo'. Paso 4: ícono de dashboard con métricas, texto 'Gestiona todo en un lugar' con subtítulo 'Tickets, calendario e IA'. En la parte superior texto en español: '¿Cómo funciona?' y en la inferior: 'Listo en menos de 5 minutos'. Diseño limpio con íconos flat, conexión visual clara entre pasos, flujo de arriba a abajo. Sin logos ni marcas."
+  },
+  {
+    "id": "adios_al_caos",
+    "nombre": "Adiós al caos",
+    "descripcion": "",
+    "prompt": "Imagen para primera diapositiva de carrusel de Instagram, formato 1080x1080. Fondo con formas fluidas abstractas en tonos azules con gradientes suaves. En el centro exacto de la imagen, un espacio circular vacío de color blanco o muy claro, limpio y definido, de aproximadamente 200px de diámetro, reservado para colocar un logo en postproducción. Debajo del espacio circular, texto grande y legible en español: 'Reemplaza el caos de WhatsApp con un portal profesional'. Tipografía serif moderna y elegante. En la parte inferior de la imagen, una flecha apuntando hacia abajo o hacia la derecha con el texto 'Desliza' indicando que hay más contenido. La flecha debe ser sutil pero visible. Composición equilibrada, el espacio del logo es protagonista. Sin logos, sin marcas, sin texto adicional."
+  },
+  {
+    "id": "el_orden",
+    "nombre": "El orden",
+    "descripcion": "Estilo: Minimalista",
+    "prompt": "Imagen para primera diapositiva de carrusel de Instagram, formato 1080x1080. Fondo blanco limpio con elementos geométricos sutiles en tonos azules muy claros en los bordes. En el centro exacto, un espacio circular vacío blanco con un borde azul fino y elegante, reservado para colocar un logo en postproducción. Debajo del espacio circular, texto grande en español: 'El orden que tu estudio contable necesita'. Tipografía sans-serif geométrica, bold, en color azul oscuro. En la parte inferior, una flecha minimalista apuntando hacia la derecha con la palabra 'Desliza' en tamaño pequeño. Composición centrada, respirada. Sin logos, sin marcas."
+  }
+]

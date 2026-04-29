@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestim — Generador de Contenido</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand:#3565A0;--brand-dark:#1A2B4A;--brand-accent:#4A7CC9;--brand-light:#E8EFF8;--brand-glow:rgba(53,101,160,0.15);
+            --bg:#F4F7FB;--surface:#FFF;--surface-alt:#F0F4F9;--border:#D8E2EE;--text:#1A2B4A;--text-muted:#6882A0;--text-dim:#A3B5CB;
+            --success:#22A65B;--danger:#D94343;--warning:#E6930A;
+            --radius:10px;--radius-sm:6px;--radius-lg:14px;--shadow-sm:0 1px 3px rgba(26,43,74,0.06);--shadow-md:0 4px 16px rgba(26,43,74,0.08);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+        /* HEADER */
+        header{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;background:var(--brand-dark);color:#fff;position:sticky;top:0;z-index:100}
+        .logo{display:flex;align-items:center;gap:10px}
+        .logo-mark{width:30px;height:30px;background:var(--brand);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+        .logo-text{font-weight:600;font-size:16px;letter-spacing:-0.3px}
+        .logo-text span{opacity:.5;font-weight:400;font-size:12px;margin-left:6px}
+        .header-right{display:flex;align-items:center;gap:12px}
+        .health-badge{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:11px}
+        .health-dot{width:7px;height:7px;border-radius:50%;background:var(--text-dim)}
+        .health-dot.ok{background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.5)}
+
+        /* TABS */
+        .tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px}
+        .tab{padding:12px 24px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+        .tab:hover{color:var(--text)}
+        .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+
+        /* LAYOUT */
+        .layout{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 96px)}
+        .tab-content{display:none}.tab-content.active{display:grid;grid-template-columns:360px 1fr;grid-column:1/-1}
+
+        /* SIDEBAR */
+        .sidebar{background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+        .sidebar-section{padding:18px 20px;border-bottom:1px solid var(--border)}
+        .sidebar-section:last-child{border-bottom:none}
+        .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+        .section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted)}
+        .btn-sm{padding:4px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--brand);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+        .btn-sm:hover{background:var(--brand-light);border-color:var(--brand)}
+
+        /* THEME LIST */
+        .theme-list{display:flex;flex-direction:column;gap:4px}
+        .theme-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--radius);border:1.5px solid transparent;cursor:pointer;transition:all .15s}
+        .theme-item:hover{background:var(--surface-alt)}
+        .theme-item.selected{border-color:var(--brand);background:var(--brand-glow)}
+        .theme-info h4{font-size:13px;font-weight:600}.theme-info p{font-size:11px;color:var(--text-muted);margin-top:1px}
+        .theme-actions{display:flex;gap:2px;opacity:0;transition:opacity .15s}
+        .theme-item:hover .theme-actions{opacity:1}
+        .icon-btn{width:26px;height:26px;border-radius:5px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .12s}
+        .icon-btn:hover{background:var(--surface-alt);color:var(--text)}
+        .icon-btn.danger:hover{color:var(--danger)}
+
+        /* GRID SELECTORS */
+        .styles-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        .style-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all .15s}
+        .style-chip:hover{border-color:var(--text-dim)}.style-chip.selected{border-color:var(--brand);background:var(--brand-glow)}
+        .style-icon{font-size:14px;width:22px;text-align:center;color:var(--brand)}
+        .style-chip .style-name{font-size:11px;font-weight:600}.style-chip .style-desc{font-size:9px;color:var(--text-muted)}
+
+        /* PILLS */
+        .pill-row{display:flex;flex-wrap:wrap;gap:5px}
+        .pill{padding:5px 11px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;color:var(--text)}
+        .pill:hover{border-color:var(--text-dim)}.pill.selected{border-color:var(--brand);background:var(--brand-glow);color:var(--brand)}
+
+        /* MODE TOGGLE */
+        .mode-toggle{display:flex;border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden}
+        .mode-opt{flex:1;padding:8px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;background:var(--surface);color:var(--text-muted)}
+        .mode-opt.active{background:var(--brand);color:#fff}
+
+        /* BUTTONS */
+        .btn-primary{width:100%;padding:12px;border:none;border-radius:var(--radius);background:var(--brand);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+        .btn-primary:hover{background:var(--brand-dark)}.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+        .btn-batch{background:var(--brand-dark)}.btn-batch:hover{background:#0F1D33}
+        .btn-primary.loading::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmer 1.5s infinite}
+        @keyframes shimmer{to{left:100%}}
+        .btn-group{display:flex;flex-direction:column;gap:8px}
+
+        /* MAIN */
+        .main{padding:24px 28px;overflow-y:auto}
+        .gallery-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+        .gallery-title{font-size:16px;font-weight:700;color:var(--brand-dark)}
+        .gallery-count{font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+        .gallery-filters{display:flex;gap:5px;flex-wrap:wrap}
+        .filter-pill{padding:4px 10px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s}
+        .filter-pill:hover{border-color:var(--text-dim);color:var(--text)}.filter-pill.active{border-color:var(--brand);color:var(--brand);background:var(--brand-glow)}
+
+        /* GALLERY ITEMS */
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+        .gallery-item{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--surface);transition:all .2s;box-shadow:var(--shadow-sm)}
+        .gallery-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--brand-accent)}
+        .gallery-item img,.gallery-item video{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--surface-alt)}
+        .gallery-item video{aspect-ratio:9/16;max-height:400px;object-fit:contain;background:#000}
+        .gallery-item-meta{padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+        .gallery-item-tags{display:flex;gap:4px;flex-wrap:wrap}
+        .tag{padding:2px 7px;border-radius:4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;background:var(--brand-light);color:var(--brand)}
+        .tag.video-tag{background:#FFF3E0;color:var(--warning)}
+        .gallery-item-actions{display:flex;gap:3px;opacity:0;transition:opacity .15s}
+        .gallery-item:hover .gallery-item-actions{opacity:1}
+
+        /* COPYS */
+        .copys-toggle{padding:8px 12px;background:var(--surface-alt);border-top:1px solid var(--border);cursor:pointer;font-size:11px;font-weight:600;color:var(--brand);text-align:center;transition:background .15s}
+        .copys-toggle:hover{background:var(--brand-light)}
+        .copys-panel{display:none;border-top:1px solid var(--border);max-height:360px;overflow-y:auto}
+        .copys-panel.open{display:block}
+        .copy-item{padding:10px 12px;border-bottom:1px solid var(--border)}.copy-item:last-child{border-bottom:none}
+        .copy-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+        .copy-tone-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--brand);display:flex;align-items:center;gap:4px}
+        .copy-btn{padding:3px 8px;border-radius:4px;border:1px solid var(--border);background:var(--surface);font-family:inherit;font-size:10px;color:var(--text-muted);cursor:pointer;transition:all .12s}
+        .copy-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light)}
+        .copy-btn.copied{border-color:var(--success);color:var(--success);background:#E8F8EF}
+        .copy-text{font-size:12px;line-height:1.5;color:var(--text);white-space:pre-wrap;word-break:break-word}
+
+        /* MODAL */
+        .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,43,74,.5);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center}
+        .modal-overlay.show{display:flex}
+        .modal{background:var(--surface);border-radius:var(--radius-lg);width:460px;max-width:90vw;box-shadow:0 20px 60px rgba(26,43,74,.2)}
+        .modal-header{padding:20px 24px 0;display:flex;align-items:center;justify-content:space-between}
+        .modal-header h3{font-size:16px;font-weight:700;color:var(--brand-dark)}
+        .modal-body{padding:20px 24px}.modal-footer{padding:0 24px 20px;display:flex;gap:8px;justify-content:flex-end}
+        .form-group{margin-bottom:16px}.form-label{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px}
+        .form-input,.form-textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:13px;color:var(--text);background:var(--surface);transition:border-color .15s}
+        .form-input:focus,.form-textarea:focus{outline:none;border-color:var(--brand)}
+        .form-textarea{resize:vertical;min-height:100px}
+        .form-hint{font-size:11px;color:var(--text-muted);margin-top:4px}
+        .btn-cancel{padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-family:inherit;font-size:13px;color:var(--text);cursor:pointer}
+        .btn-save{padding:8px 20px;border:none;border-radius:var(--radius);background:var(--brand);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+
+        /* PROGRESS */
+        .batch-progress{display:none;background:var(--brand-light);border-radius:var(--radius);padding:12px;margin-bottom:20px;border:1px solid var(--brand)}
+        .batch-progress.active{display:block}
+        .batch-progress-text{font-size:12px;font-weight:600;color:var(--brand-dark);margin-bottom:8px}
+        .batch-bar{height:6px;border-radius:3px;background:rgba(53,101,160,.2);overflow:hidden}
+        .batch-bar-fill{height:100%;border-radius:3px;background:var(--brand);transition:width .4s ease}
+
+        /* JOB STATUS */
+        .job-status{background:var(--brand-light);border-radius:var(--radius);padding:14px;margin-bottom:20px;border:1px solid var(--brand);display:none}
+        .job-status.active{display:flex;align-items:center;gap:12px}
+        .spinner{width:20px;height:20px;border:2.5px solid var(--brand-light);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .job-status-text{font-size:13px;font-weight:600;color:var(--brand-dark)}
+
+        /* EMPTY */
+        .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;text-align:center}
+        .empty-icon{width:56px;height:56px;border-radius:14px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+        .empty-state h3{font-size:15px;font-weight:600;margin-bottom:4px}.empty-state p{font-size:13px;color:var(--text-muted);max-width:320px}
+
+        /* TOAST */
+        .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:500;z-index:300;opacity:0;transform:translateY(12px);transition:all .3s;box-shadow:var(--shadow-md);pointer-events:none}
+        .toast.show{opacity:1;transform:translateY(0)}.toast.error{border-color:var(--danger)}.toast.success{border-color:var(--success)}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+        @media(max-width:900px){.tab-content.active{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--border);max-height:50vh}}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><div class="logo-mark">G</div><div class="logo-text">Gestim<span>Content Studio</span></div></div>
+        <div class="header-right">
+            <div class="health-badge"><div id="healthDot" class="health-dot"></div><span id="healthLabel">verificando...</span></div>
+        </div>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('images')">Imágenes</div>
+        <div class="tab" onclick="switchTab('reels')">Reels</div>
+    </div>
+
+    <!-- ═══ TAB: IMÁGENES ═══ -->
+    <div class="tab-content active" id="tab-images">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Temáticas</span><button class="btn-sm" onclick="openModal()">+ Nueva</button></div>
+                <div class="theme-list" id="themeList"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Estilo Visual</span></div>
+                <div class="styles-grid" id="stylesGrid"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Resolución</span></div>
+                <div class="pill-row" id="resGroup"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Modelo y Calidad</span></div>
+                <select id="modelSelect" class="form-input" style="font-size:12px; margin-bottom:10px; width:100%; padding:8px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface);">
+                    <option value="">Automático (Según estilo)</option>
+                    <option value="gemini">Forzar Gemini Flash (Mejor Texto - $0.067)</option>
+                    <option value="imagen">Forzar Imagen 4 (Sin Texto - $0.02)</option>
+                    <option value="ideogram">Forzar Ideogram v3 (Texto Pro - $0.03)</option>
+                </select>
+                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-dim); cursor:pointer;">
+                    <input type="checkbox" id="chkPreview" style="margin:0;">
+                    Generar en modo Preview (rápido, 540p)
+                </label>
+            </div>
+            <div class="sidebar-section">
+                <div class="btn-group">
+                    <button class="btn-primary btn-batch" id="btnBatch" onclick="generateBatch()">Generar todos los estilos</button>
+                    <button class="btn-primary" id="btnSingle" onclick="generateSingle()">Generar estilo seleccionado</button>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <div id="batchProgress" class="batch-progress"><div class="batch-progress-text" id="batchText">Generando...</div><div class="batch-bar"><div class="batch-bar-fill" id="batchFill" style="width:0%"></div></div></div>
+            <div class="gallery-header"><div><div class="gallery-title">Galería de Imágenes</div><div class="gallery-count" id="galleryCount">0</div></div><div class="gallery-filters" id="galleryFilters"></div></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+            <div class="empty-state" id="emptyState"><div class="empty-icon">🖼</div><h3>Sin imágenes</h3><p>Selecciona temática y genera todos los estilos.</p></div>
+        </main>
+    </div>
+
+    <!-- ═══ TAB: REELS ═══ -->
+    <div class="tab-content" id="tab-reels">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Temática</span></div>
+                <div class="theme-list" id="reelThemeList"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Estilo Visual</span><span style="font-size:10px;color:var(--text-dim)">opcional en modo imagen</span></div>
+                <div class="styles-grid" id="reelEstiloGrid"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Tipo de Escena</span></div>
+                <div class="mode-toggle">
+                    <div class="mode-opt active" onclick="setPromptStyle('literal')" id="psLiteral">Literal</div>
+                    <div class="mode-opt" onclick="setPromptStyle('abstracto')" id="psAbstracto">Abstracto</div>
+                </div>
+                <div style="margin-top:6px;font-size:10px;color:var(--text-dim)" id="psHint">Escena tal cual: escritorios, pantallas, documentos.</div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Movimiento</span></div>
+                <div class="styles-grid" id="movGrid"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Modo</span></div>
+                <div class="mode-toggle">
+                    <div class="mode-opt active" onclick="setReelMode('text')">Desde prompt</div>
+                    <div class="mode-opt" onclick="setReelMode('image')">Animar imagen</div>
+                </div>
+                <div id="imageSelector" style="margin-top:10px;display:none">
+                    <select class="form-input" id="imageSelect" style="font-size:12px"><option value="">Selecciona imagen...</option></select>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-header"><span class="section-label">Duración</span></div>
+                <div class="pill-row" id="durGroup"></div>
+            </div>
+            <div class="sidebar-section">
+                <button class="btn-primary" id="btnReel" onclick="generateReel()">Generar Reel</button>
+            </div>
+        </aside>
+        <main class="main">
+            <div id="reelJobStatus" class="job-status"><div class="spinner"></div><div class="job-status-text" id="reelJobText">Generando reel...</div></div>
+            <div class="gallery-header"><div><div class="gallery-title">Galería de Reels</div><div class="gallery-count" id="reelCount">0</div></div><div class="gallery-filters" id="reelFilters"></div></div>
+            <div class="gallery-grid" id="reelGrid"></div>
+            <div class="empty-state" id="reelEmpty"><div class="empty-icon">🎬</div><h3>Sin reels</h3><p>Selecciona temática y movimiento para generar un reel de 3-5 segundos.</p></div>
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header"><h3 id="modalTitle">Nueva Temática</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="fNombre" placeholder="Ej: Dolor de WhatsApp"></div>
+                <div class="form-group"><label class="form-label">Descripción corta</label><input class="form-input" id="fDesc" placeholder="Ej: El caos de gestionar por chat"></div>
+                <div class="form-group"><label class="form-label">Prompt base</label><textarea class="form-textarea" id="fPrompt" placeholder="Describe la escena visual..."></textarea><div class="form-hint">Estilo visual y colores se agregan automáticamente.</div></div>
+            </div>
+            <div class="modal-footer"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-save" onclick="saveTheme()">Guardar</button></div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let catalog=null,tematicas=[],gallery=[],reelGallery=[];
+let imgState={tematica:null,estilo:null,resolucion:'1080x1080'};
+let reelState={tematica:null,movimiento:null,estilo:null,promptStyle:'literal',mode:'text',imageId:null,duration:4};
+let galleryFilter=null,reelFilter=null,editingThemeId=null;
+
+const TONO_ICONS={profesional:'💼',cercano:'🤝',provocador:'🔥',educativo:'📚'};
+const TONO_NAMES={profesional:'Profesional',cercano:'Cercano',provocador:'Provocador',educativo:'Educativo'};
+
+// ── INIT ──
+async function init(){
+    await checkHealth();await loadCatalog();await loadTematicas();await loadGallery();await loadReelGallery();
+}
+
+async function checkHealth(){
+    try{const r=await fetch('/api/health');const d=await r.json();
+        const keysOk = d.api_keys && (d.api_keys.gemini || d.api_keys.ideogram);
+        const keysCount = (d.api_keys.gemini?1:0)+(d.api_keys.ideogram?1:0);
+        document.getElementById('healthDot').className='health-dot'+(keysOk?' ok':'');
+        document.getElementById('healthLabel').textContent=keysOk?`conectado (${keysCount}/2 keys)`:'sin API keys';
+    }catch{document.getElementById('healthLabel').textContent='desconectado'}
+}
+
+async function loadCatalog(){const r=await fetch('/api/catalog');catalog=await r.json();renderEstilos();renderResoluciones();renderMovimientos();renderDuraciones();renderReelEstilos()}
+async function loadTematicas(){const r=await fetch('/api/tematicas');tematicas=await r.json();renderTematicas();renderReelTematicas()}
+
+// ── TABS ──
+function switchTab(tab){
+    document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='images'?0:1)));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+}
+
+// ── RENDER: IMAGES ──
+function renderTematicas(){
+    document.getElementById('themeList').innerHTML=tematicas.map(t=>`
+        <div class="theme-item ${imgState.tematica===t.id?'selected':''}" onclick="imgState.tematica='${t.id}';renderTematicas()">
+            <div class="theme-info"><h4>${t.nombre}</h4><p>${t.descripcion}</p></div>
+            <div class="theme-actions">
+                <button class="icon-btn" onclick="event.stopPropagation();editTheme('${t.id}')">✎</button>
+                <button class="icon-btn danger" onclick="event.stopPropagation();deleteTheme('${t.id}')">✕</button>
+            </div>
+        </div>`).join('');
+}
+
+function renderEstilos(){
+    document.getElementById('stylesGrid').innerHTML=Object.entries(catalog.estilos).map(([k,e])=>`
+        <div class="style-chip ${imgState.estilo===k?'selected':''}" onclick="imgState.estilo='${k}';renderEstilos()">
+            <div class="style-icon">${e.icon}</div><div><div class="style-name">${e.nombre}</div><div class="style-desc">${e.descripcion}</div></div>
+        </div>`).join('');
+}
+
+function renderResoluciones(){
+    document.getElementById('resGroup').innerHTML=Object.entries(catalog.resoluciones).map(([k])=>`
+        <div class="pill ${imgState.resolucion===k?'selected':''}" onclick="imgState.resolucion='${k}';renderResoluciones()">${k}</div>`).join('');
+}
+
+// ── RENDER: REELS ──
+function renderReelTematicas(){
+    document.getElementById('reelThemeList').innerHTML=tematicas.map(t=>`
+        <div class="theme-item ${reelState.tematica===t.id?'selected':''}" onclick="reelState.tematica='${t.id}';renderReelTematicas();populateImageSelect()">
+            <div class="theme-info"><h4>${t.nombre}</h4><p>${t.descripcion}</p></div>
+        </div>`).join('');
+}
+
+function renderMovimientos(){
+    if(!catalog.movimientos)return;
+    document.getElementById('movGrid').innerHTML=Object.entries(catalog.movimientos).map(([k,m])=>`
+        <div class="style-chip ${reelState.movimiento===k?'selected':''}" onclick="reelState.movimiento='${k}';renderMovimientos()">
+            <div class="style-icon">${m.icon}</div><div><div class="style-name">${m.nombre}</div><div class="style-desc">${m.descripcion}</div></div>
+        </div>`).join('');
+}
+
+function renderReelEstilos(){
+    if(!catalog.estilos)return;
+    document.getElementById('reelEstiloGrid').innerHTML=Object.entries(catalog.estilos).map(([k,e])=>`
+        <div class="style-chip ${reelState.estilo===k?'selected':''}" onclick="reelState.estilo='${k}';renderReelEstilos()">
+            <div class="style-icon">${e.icon}</div><div><div class="style-name">${e.nombre}</div><div class="style-desc">${e.descripcion}</div></div>
+        </div>`).join('');
+}
+
+function renderDuraciones(){
+    document.getElementById('durGroup').innerHTML=[3,4,5].map(d=>`
+        <div class="pill ${reelState.duration===d?'selected':''}" onclick="reelState.duration=${d};renderDuraciones()">${d}s</div>`).join('');
+}
+
+function setReelMode(mode){
+    reelState.mode=mode;
+    document.querySelectorAll('#tab-reels .sidebar-section:nth-child(5) .mode-opt').forEach((o,i)=>o.classList.toggle('active',i===(mode==='text'?0:1)));
+    document.getElementById('imageSelector').style.display=mode==='image'?'block':'none';
+    if(mode==='image')populateImageSelect();
+}
+
+function setPromptStyle(style){
+    reelState.promptStyle=style;
+    document.getElementById('psLiteral').classList.toggle('active',style==='literal');
+    document.getElementById('psAbstracto').classList.toggle('active',style==='abstracto');
+    document.getElementById('psHint').textContent=style==='literal'
+        ?'Escena tal cual: escritorios, pantallas, documentos.'
+        :'Solo atmósfera y emoción. Sin pantallas ni objetos con texto.';
+}
+
+async function populateImageSelect(){
+    const sel=document.getElementById('imageSelect');
+    let imgs=await(await fetch('/api/gallery?limit=200')).json();
+    if(reelState.tematica)imgs=imgs.filter(i=>i.tematica_id===reelState.tematica);
+    sel.innerHTML='<option value="">Selecciona imagen...</option>'+imgs.map(i=>`<option value="${i.id}">${i.tematica_nombre} × ${catalog?.estilos[i.estilo]?.nombre||i.estilo}</option>`).join('');
+    sel.onchange=()=>{reelState.imageId=sel.value||null};
+}
+
+// ── THEME CRUD ──
+function openModal(t=null){
+    editingThemeId=t?t.id:null;
+    document.getElementById('modalTitle').textContent=t?'Editar Temática':'Nueva Temática';
+    document.getElementById('fNombre').value=t?t.nombre:'';
+    document.getElementById('fDesc').value=t?t.descripcion:'';
+    document.getElementById('fPrompt').value=t?t.prompt:'';
+    document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');editingThemeId=null}
+function editTheme(id){const t=tematicas.find(x=>x.id===id);if(t)openModal(t)}
+async function deleteTheme(id){if(!confirm('¿Eliminar?'))return;await fetch(`/api/tematicas/${id}`,{method:'DELETE'});toast('Eliminada','success');loadTematicas()}
+async function saveTheme(){
+    const body={nombre:document.getElementById('fNombre').value.trim(),descripcion:document.getElementById('fDesc').value.trim(),prompt:document.getElementById('fPrompt').value.trim()};
+    if(!body.nombre||!body.prompt)return toast('Nombre y prompt obligatorios','error');
+    try{
+        const url=editingThemeId?`/api/tematicas/${editingThemeId}`:'/api/tematicas';
+        const r=await fetch(url,{method:editingThemeId?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        if(!r.ok){const e=await r.json();throw new Error(e.detail)}
+        toast(editingThemeId?'Actualizada':'Creada','success');closeModal();loadTematicas();
+    }catch(e){toast(e.message,'error')}
+}
+
+// ── GENERATE IMAGES ──
+async function generateSingle(){
+    if(!imgState.tematica)return toast('Selecciona temática','error');
+    if(!imgState.estilo)return toast('Selecciona estilo','error');
+    const btn=document.getElementById('btnSingle');btn.disabled=true;btn.classList.add('loading');btn.textContent='Generando...';
+    const forceModel=document.getElementById('modelSelect').value || null;
+    const preview=document.getElementById('chkPreview').checked;
+    try{
+        const r=await fetch('/api/generate/single',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tematica_id:imgState.tematica,estilo:imgState.estilo,resolucion:imgState.resolucion,force_model:forceModel,preview:preview})});
+        if(!r.ok){const e=await r.json();throw new Error(e.detail)}
+        toast('Imagen generada','success');loadGallery();
+    }catch(e){toast(e.message,'error')}
+    finally{btn.disabled=false;btn.classList.remove('loading');btn.textContent='Generar estilo seleccionado'}
+}
+
+async function generateBatch(){
+    if(!imgState.tematica)return toast('Selecciona temática','error');
+    const btn=document.getElementById('btnBatch'),btn2=document.getElementById('btnSingle');
+    btn.disabled=btn2.disabled=true;btn.classList.add('loading');
+    const prog=document.getElementById('batchProgress'),text=document.getElementById('batchText'),fill=document.getElementById('batchFill');
+    prog.classList.add('active');
+    text.textContent='Generando todos los estilos... esto puede tomar unos minutos';
+    fill.style.width='30%';
+    const forceModel=document.getElementById('modelSelect').value || null;
+    const preview=document.getElementById('chkPreview').checked;
+    try{
+        const r=await fetch('/api/generate/batch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tematica_id:imgState.tematica,resolucion:imgState.resolucion,force_model:forceModel,preview:preview,max_concurrent:3})});
+        if(!r.ok){const e=await r.json();throw new Error(e.detail)}
+        const data=await r.json();
+        fill.style.width='100%';
+        toast(`${data.total} generadas${data.failed?`, ${data.failed} errores`:''}`,data.failed?'error':'success');
+    }catch(e){toast(e.message,'error')}
+    finally{prog.classList.remove('active');btn.disabled=btn2.disabled=false;btn.classList.remove('loading');loadGallery()}
+}
+
+// ── GENERATE REEL ──
+async function generateReel(){
+    if(!reelState.tematica)return toast('Selecciona temática','error');
+    if(!reelState.movimiento)return toast('Selecciona movimiento','error');
+    if(reelState.mode==='text'&&!reelState.estilo)return toast('Selecciona un estilo visual','error');
+    if(reelState.mode==='image'&&!reelState.imageId)return toast('Selecciona imagen para animar','error');
+    const btn=document.getElementById('btnReel');btn.disabled=true;btn.classList.add('loading');btn.textContent='Iniciando...';
+    try{
+        const r=await fetch('/api/reels/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tematica_id:reelState.tematica,movimiento:reelState.movimiento,estilo:reelState.estilo,prompt_style:reelState.promptStyle,mode:reelState.mode,image_id:reelState.imageId,duration:reelState.duration})});
+        if(!r.ok){const e=await r.json();throw new Error(e.detail)}
+        const{job_id}=await r.json();
+        btn.textContent='Generando reel...';
+        const status=document.getElementById('reelJobStatus'),statusText=document.getElementById('reelJobText');
+        status.classList.add('active');statusText.textContent='Generando reel... esto toma 1-3 minutos';
+        // Poll
+        const poll=setInterval(async()=>{
+            try{
+                const sr=await fetch(`/api/reels/status/${job_id}`);const sd=await sr.json();
+                if(sd.status==='done'){clearInterval(poll);status.classList.remove('active');toast('Reel generado','success');loadReelGallery();btn.disabled=false;btn.classList.remove('loading');btn.textContent='Generar Reel'}
+                else if(sd.status==='error'){clearInterval(poll);status.classList.remove('active');toast(sd.error||'Error','error');btn.disabled=false;btn.classList.remove('loading');btn.textContent='Generar Reel'}
+                else{statusText.textContent=`Generando reel... (${sd.status})`}
+            }catch{/* keep polling */}
+        },5000);
+    }catch(e){toast(e.message,'error');btn.disabled=false;btn.classList.remove('loading');btn.textContent='Generar Reel'}
+}
+
+// ── GALLERY: IMAGES ──
+async function loadGallery(){
+    let url='/api/gallery?limit=200';if(galleryFilter)url+=`&tematica=${galleryFilter}`;
+    gallery=await(await fetch(url)).json();renderImageGallery();renderGalleryFilters();
+}
+
+function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function toggleCopys(el){const p=el.nextElementSibling;const o=p.classList.toggle('open');el.textContent=o?'Ocultar copys ▴':'Ver copys para RRSS ▾'}
+function copyCopy(btn,id){const el=document.getElementById('copy-'+id);if(!el)return;navigator.clipboard.writeText(el.textContent).then(()=>{btn.textContent='¡Copiado!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied')},2000)})}
+
+function renderImageGallery(){
+    const grid=document.getElementById('galleryGrid'),empty=document.getElementById('emptyState');
+    document.getElementById('galleryCount').textContent=`${gallery.length} imagen${gallery.length!==1?'es':''}`;
+    if(!gallery.length){grid.innerHTML='';empty.style.display='flex';return}
+    empty.style.display='none';
+    grid.innerHTML=gallery.map(item=>{
+        const hc=item.copys&&Object.keys(item.copys).length>0&&!item.copys.error;
+        const ch=hc?Object.entries(item.copys).map(([tone,text])=>`<div class="copy-item"><div class="copy-item-header"><span class="copy-tone-label">${TONO_ICONS[tone]||''} ${TONO_NAMES[tone]||tone}</span><button class="copy-btn" onclick="copyCopy(this,'${item.id}-${tone}')">Copiar</button></div><div class="copy-text" id="copy-${item.id}-${tone}">${escapeHtml(text)}</div></div>`).join(''):'';
+        return `<div class="gallery-item"><img src="${item.url}" alt="${item.estilo}" loading="lazy"/><div class="gallery-item-meta"><div class="gallery-item-tags"><span class="tag">${item.tematica_nombre||item.tematica_id}</span><span class="tag">${catalog?.estilos[item.estilo]?.nombre||item.estilo}</span></div><div class="gallery-item-actions"><button class="icon-btn" title="Descargar" onclick="dlFile('${item.url}','${item.filename}')">↓</button><button class="icon-btn danger" onclick="delImg('${item.id}')">✕</button></div></div>${hc?`<div class="copys-toggle" onclick="toggleCopys(this)">Ver copys para RRSS ▾</div><div class="copys-panel">${ch}</div>`:''}</div>`
+    }).join('');
+}
+
+function renderGalleryFilters(){
+    const el=document.getElementById('galleryFilters');
+    const ts=[...new Set(gallery.map(g=>g.tematica_id))];
+    el.innerHTML=`<button class="filter-pill ${!galleryFilter?'active':''}" onclick="galleryFilter=null;loadGallery()">Todas</button>`+ts.map(tid=>{
+        const n=gallery.find(g=>g.tematica_id===tid)?.tematica_nombre||tid;
+        return `<button class="filter-pill ${galleryFilter===tid?'active':''}" onclick="galleryFilter='${tid}';loadGallery()">${n}</button>`
+    }).join('');
+}
+
+// ── GALLERY: REELS ──
+async function loadReelGallery(){
+    let url='/api/reels/gallery?limit=100';if(reelFilter)url+=`&tematica=${reelFilter}`;
+    reelGallery=await(await fetch(url)).json();renderReelGallery();renderReelFilters();
+}
+
+function renderReelGallery(){
+    const grid=document.getElementById('reelGrid'),empty=document.getElementById('reelEmpty');
+    document.getElementById('reelCount').textContent=`${reelGallery.length} reel${reelGallery.length!==1?'s':''}`;
+    if(!reelGallery.length){grid.innerHTML='';empty.style.display='flex';return}
+    empty.style.display='none';
+    grid.innerHTML=reelGallery.map(item=>`
+        <div class="gallery-item">
+            <video src="${item.url}" controls loop muted playsinline preload="metadata"></video>
+            <div class="gallery-item-meta">
+                <div class="gallery-item-tags">
+                    <span class="tag">${item.tematica_nombre||item.tematica_id}</span>
+                    <span class="tag video-tag">${catalog?.movimientos?.[item.movimiento]?.nombre||item.movimiento}</span>
+                    ${item.estilo?`<span class="tag">${catalog?.estilos?.[item.estilo]?.nombre||item.estilo}</span>`:''}
+                    ${item.prompt_style==='abstracto'?'<span class="tag video-tag">Abstracto</span>':''}
+                    <span class="tag video-tag">${item.duration}s</span>
+                </div>
+                <div class="gallery-item-actions">
+                    <button class="icon-btn" title="Descargar" onclick="dlFile('${item.url}','${item.filename}')">↓</button>
+                    <button class="icon-btn danger" onclick="delReel('${item.id}')">✕</button>
+                </div>
+            </div>
+        </div>`).join('');
+}
+
+function renderReelFilters(){
+    const el=document.getElementById('reelFilters');
+    const ts=[...new Set(reelGallery.map(g=>g.tematica_id))];
+    el.innerHTML=`<button class="filter-pill ${!reelFilter?'active':''}" onclick="reelFilter=null;loadReelGallery()">Todos</button>`+ts.map(tid=>{
+        const n=reelGallery.find(g=>g.tematica_id===tid)?.tematica_nombre||tid;
+        return `<button class="filter-pill ${reelFilter===tid?'active':''}" onclick="reelFilter='${tid}';loadReelGallery()">${n}</button>`
+    }).join('');
+}
+
+// ── HELPERS ──
+function dlFile(url,fn){const a=document.createElement('a');a.href=url;a.download=fn;a.click()}
+async function delImg(id){if(!confirm('¿Eliminar?'))return;await fetch(`/api/gallery/${id}`,{method:'DELETE'});toast('Eliminada','success');loadGallery()}
+async function delReel(id){if(!confirm('¿Eliminar?'))return;await fetch(`/api/reels/${id}`,{method:'DELETE'});toast('Eliminado','success');loadReelGallery()}
+function toast(msg,type=''){const el=document.getElementById('toast');el.textContent=msg;el.className=`toast show ${type}`;setTimeout(()=>el.className='toast',3500)}
+
+init();
+</script>
+</body>
+</html>
